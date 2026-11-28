@@ -4,7 +4,7 @@ import PageFrame from "./PageFrame.jsx";
 import { SiteHeader } from "./SiteChrome.jsx";
 import { isSupabaseConfigured, supabase } from "./supabase.js";
 import "./admin.css";
-
+import DOMPurify from "dompurify";
 const BLOG_PAGE_STYLES = [
   { href: "/blogs/Blog-main.css" },
   { href: "/header-footer.css" },
@@ -86,6 +86,19 @@ function BlogLayout({ title, description, canonical, children }) {
       {children}
     </PageFrame>
   );
+}
+const HAS_HTML = /<\/?[a-z][\s\S]*>/i;
+
+function renderContent(content) {
+  if (HAS_HTML.test(content)) {
+    return DOMPurify.sanitize(content, { USE_PROFILES: { html: true } });
+  }
+  // old plain-text posts: keep working (blank line = new paragraph)
+  return content
+    .split(/\n{2,}/)
+    .filter(Boolean)
+    .map((p) => `<p>${DOMPurify.sanitize(p, { ALLOWED_TAGS: [] })}</p>`)
+    .join("");
 }
 
 export function PublishedBlogCards({ category }) {
@@ -356,8 +369,8 @@ export function PublishedBlogPage() {
   }
 
   const categoryPath = CATEGORY_PATHS[post.category] || "/";
-  const paragraphs = post.content.split(/\n{2,}/).filter(Boolean);
-
+  // const paragraphs = post.content.split(/\n{2,}/).filter(Boolean);
+const html = renderContent(post.content);
   return (
     <BlogLayout
       title={`${post.title} | Code Of School`}
@@ -384,11 +397,10 @@ export function PublishedBlogPage() {
           {post.cover_image_url && (
             <img className="published-article__cover" src={post.cover_image_url} alt="" />
           )}
-          <div className="published-article__content">
-            {paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </div>
+          <div
+  className="published-article__content"
+  dangerouslySetInnerHTML={{ __html: html }}
+/>
         </article>
       </main>
     </BlogLayout>

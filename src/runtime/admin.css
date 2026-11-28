@@ -1270,3 +1270,15 @@
     height: 36px;
   }
 }
+
+
+.published-article__content h2 { font-size: 1.7rem; margin: 2rem 0 .8rem; }
+.published-article__content h3 { font-size: 1.3rem; margin: 1.6rem 0 .6rem; }
+.published-article__content p  { margin: 0 0 1.1rem; line-height: 1.8; }
+.published-article__content ul,
+.published-article__content ol { margin: 0 0 1.1rem 1.4rem; }
+.published-article__content ul { list-style: disc; }
+.published-article__content ol { list-style: decimal; }
+.published-article__content a  { color: #2563eb; text-decoration: underline; }
+.published-article__content img { max-width: 100%; height: auto; border-radius: 8px; margin: 1rem 0; }
+.published-article__content blockquote { border-left: 3px solid #ccc; padding-left: 1rem; margin: 1rem 0; color: #555; }
